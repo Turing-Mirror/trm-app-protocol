@@ -13,3 +13,11 @@ The shared web/host.js adapter handles callback IDs, Tauri events, file URL conv
 A disconnected session must report its state and offer reconnection. Closing a frontend session does not cancel a background job. Application-specific window geometry commands and native dialogs remain application-owned; hosts should verify each supported tool window against the actual frontend.
 
 This version does not promise migration of arbitrary unsaved frontend memory between independently mounted native and hosted views. Persistent settings and jobs remain owned by the application.
+
+## Frontend build integration
+
+Install this repository's JavaScript package at a fixed public commit, and add `trmHostAdapter()` from `trm-app-protocol/vite` to Vite plugins. It selects the session transport inside the Tauri JavaScript API modules for both production builds and development dependency optimization. Without a host session it uses the original native API.
+
+The host script exposes `window.__TRM_HOST__`; it does not overwrite native Tauri globals. On Windows these globals and their methods are read-only even in child frames. A frontend built without the adapter can send commands to the wrong application, so registration alone is not a hosted UI acceptance test. Verify real resources, events, file selection and every advertised tool window in an actual WebView.
+
+Run `npm run test:web` for readonly-global, invocation, event, media and independent runtime coverage.

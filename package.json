@@ -1,0 +1,26 @@
+{
+  "name": "trm-app-protocol",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Desktop application API and frontend hosting adapters",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Turing-Mirror/trm-app-protocol.git"
+  },
+  "exports": {
+    "./vite": {
+      "types": "./web/vite.d.ts",
+      "import": "./web/vite.js"
+    }
+  },
+  "files": [
+    "web"
+  ],
+  "scripts": {
+    "test:web": "node --test web/*.test.js"
+  },
+  "peerDependencies": {
+    "vite": "^7.0.0"
+  }
+}

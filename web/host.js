@@ -30,8 +30,8 @@
     };
     port.start(); connected();
   });
-  window.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener(_event, id) { const old=listeners.get(id); if(old) callbacks.delete(old.handler); listeners.delete(id); } };
-  window.__TAURI_INTERNALS__ = {
+  const events = { unregisterListener(_event, id) { const old=listeners.get(id); if(old) callbacks.delete(old.handler); listeners.delete(id); } };
+  const internals = {
     metadata: {currentWindow:{label:boot.window ?? 'main'},currentWebview:{label:boot.window ?? 'main'}},
     transformCallback(callback, once = false) { const id=++sequence;callbacks.set(id, once ? value => {callbacks.delete(id);callback(value);} : callback);return id; },
     unregisterCallback(id) { callbacks.delete(id); },
@@ -46,5 +46,10 @@
       return request(command,args);
     },
   };
+  window.__TRM_HOST__ = { internals, events };
+  // Ordinary browser frames have no native globals. Keep feature detection
+  // compatible there; leave any native, read-only objects untouched.
+  if (!window.__TAURI_INTERNALS__) window.__TAURI_INTERNALS__ = internals;
+  if (!window.__TAURI_EVENT_PLUGIN_INTERNALS__) window.__TAURI_EVENT_PLUGIN_INTERNALS__ = events;
   window.parent.postMessage({type:'trm-host-ready',session:boot.session},boot.parentOrigin);
 })();
