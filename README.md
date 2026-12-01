@@ -4,6 +4,7 @@ A small, account-independent local application API for native tools and agents. 
 
 - [Protocol v1](docs/protocol-v1.md)
 - [Frontend hosting](docs/hosting-v1.md)
+- [LAN pairing and control](docs/lan-v1.md)
 - [MCP smoke client](examples/mcp-smoke.mjs)
 
 The Rust library uses the official RMCP SDK. A bridge starts only its associated application. There is no shared daemon or online sign-in requirement.

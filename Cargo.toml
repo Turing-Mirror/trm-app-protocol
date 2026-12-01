@@ -7,6 +7,8 @@ description = "Independent desktop application API, discovery and MCP transport"
 
 [features]
 codegen = ["dep:syn", "dep:quote"]
+lan = ["dep:getrandom", "dep:subtle", "dep:url"]
+lan-tls = ["lan", "dep:rcgen", "dep:rustls", "dep:time", "dep:base64", "dep:x509-parser"]
 
 [dependencies]
 syn = { version = "2", features = ["full", "visit"], optional = true }
@@ -21,6 +23,14 @@ sha2 = "0.10"
 hex = "0.4"
 jsonschema = { version = "=0.60.2", default-features = false }
 rmcp = { version = "=3.8.0", features = ["server", "transport-io"] }
+getrandom = { version = "0.4.3", optional = true }
+subtle = { version = "2.6.1", optional = true }
+url = { version = "2.5.9", optional = true }
+rcgen = { version = "0.14.10", features = ["x509-parser"], optional = true }
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+time = { version = "0.3.55", optional = true }
+base64 = { version = "0.23.1", optional = true }
+x509-parser = { version = "0.18.1", features = ["verify"], optional = true }
 
 [lib]
 path = "src/lib.rs"

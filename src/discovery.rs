@@ -30,8 +30,7 @@ pub fn registry_dir() -> PathBuf {
     }
     #[cfg(windows)]
     {
-        return PathBuf::from(std::env::var_os("APPDATA").expect("APPDATA is required"))
-            .join("TuringMirror");
+        PathBuf::from(std::env::var_os("APPDATA").expect("APPDATA is required")).join("TuringMirror")
     }
     #[cfg(not(windows))]
     {

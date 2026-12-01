@@ -18,7 +18,7 @@ pub async fn call(record: &Running, method: &str, params: Value) -> ApiResult {
         .endpoint
         .clone()
         .into_client_request()
-        .map_err(|e| ApiError::invalid(e))?;
+        .map_err(ApiError::invalid)?;
     request.headers_mut().insert(
         "authorization",
         format!("Bearer {}", record.token)

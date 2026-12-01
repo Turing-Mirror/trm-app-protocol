@@ -2,7 +2,13 @@
 pub mod client;
 pub mod discovery;
 pub mod jobs;
+#[cfg(feature = "lan")]
+pub mod lan;
 pub mod model;
+#[expect(
+    clippy::result_large_err,
+    reason = "tungstenite requires its concrete HTTP ErrorResponse in the handshake callback"
+)]
 pub mod server;
 pub use model::*;
 pub use server::{Application, Service};
