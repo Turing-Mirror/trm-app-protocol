@@ -104,7 +104,8 @@ pub fn generate(src: &Path, out: &Path) {
         arms.push_str(&format!(r#"{name:?} => serde_json::to_value({call}).map_err(|e| trm_app_protocol::ApiError::new("serialization", e)),"#));
     }
     let generated = format!(
-        r#"async fn dispatch_ui(app: tauri::AppHandle, command: &str, args: serde_json::Value) -> trm_app_protocol::ApiResult {{ use tauri::Manager; match command {{ {arms} _ => Err(trm_app_protocol::ApiError::new("command_not_found", command)), }} }}"#
+        // Commands that return () serialize to null; passing the unit value is intended.
+        r#"#[allow(clippy::unit_arg)] async fn dispatch_ui(app: tauri::AppHandle, command: &str, args: serde_json::Value) -> trm_app_protocol::ApiResult {{ use tauri::Manager; match command {{ {arms} _ => Err(trm_app_protocol::ApiError::new("command_not_found", command)), }} }}"#
     );
     std::fs::write(out.join("ui_dispatch.rs"), generated).expect("write UI dispatcher");
 }
